@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lifetime Launcher – swipe prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+a{color:#E8E8E8;text-decoration:none;-webkit-user-drag:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerLeave="{{up}}" onPointerCancel="{{up}}" onClickCapture="{{guard}}" onWheel="{{wheel}}" style="width: 390px; height: 844px; overflow: hidden; position: relative; background: #000000; touch-action: pan-y; user-select: none; -webkit-user-select: none; font-family: Inter, sans-serif; color: #E8E8E8">
+
+  <div style="display: flex; width: 1170px; height: 844px; transform: {{tx}}; transition: {{tr}}; will-change: transform">
+    <dc-import name="Productivity" go="{{go}}" accent="{{accent}}" hint-size="390px,844px"></dc-import>
+    <dc-import name="Home" go="{{go}}" accent="{{accent}}" items="{{items}}" dismiss="{{dismiss}}" clear="{{clear}}" shade="{{openNotifs}}" busy="{{setBusy}}" hint-size="390px,844px"></dc-import>
+    <dc-import name="Apps" go="{{go}}" accent="{{accent}}" settings="{{openSettings}}" hint-size="390px,844px"></dc-import>
+  </div>
+
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 40px; padding: 0 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #B0B0B0; pointer-events: none; z-index: 8">
+    <span style="font-family: 'Space Grotesk', sans-serif; width: 70px">14:49</span>
+    <span style="display: flex; gap: 5px">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+        <span style="width: {{d.w}}; height: 5px; border-radius: 3px; background: {{d.c}}; transition: width 200ms"></span>
+      </sc-for>
+    </span>
+    <span style="width: 70px; display: flex; justify-content: flex-end; align-items: center; gap: 6px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B0B0B0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px">82%</span>
+    </span>
+  </div>
+
+  <sc-if value="{{showBanner}}" hint-placeholder-val="{{ false }}">
+    <div role="button" data-noswipe="true" onClick="{{openFromBanner}}" onPointerDown="{{bDown}}" onPointerMove="{{bMove}}" onPointerUp="{{bUp}}" onPointerCancel="{{bUp}}" style="touch-action: none; position: absolute; top: 256px; left: 12px; right: 12px; z-index: 25; opacity: {{bOp}}; transform: translate({{bX}}, {{bShift}}); pointer-events: {{bPE}}; transition: {{bTr}}; display: flex; flex-direction: column; gap: 12px; padding: 10px 14px; border-radius: 18px; border: 1px solid #262626; background: #111111; font-family: inherit; color: #E8E8E8; text-align: left; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.8)">
+      <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 28px; height: 28px; border-radius: 9px; background: #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #B0B0B0; flex-shrink: 0">{{bMono}}</span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500">{{bFrom}} <span style="color: #6A6A6A; font-weight: 400">· {{bApp}}</span></span>
+        <span style="font-size: 13px; color: #B0B0B0; white-space: {{bWs}}; overflow: hidden; text-overflow: ellipsis; line-height: 1.4">{{bText}}</span>
+      </span>
+      </div>
+      <sc-if value="{{bExp}}" hint-placeholder-val="{{ false }}">
+        <div data-bact="true" style="display: flex; flex-direction: column; gap: 10px; padding-left: 38px; cursor: default">
+          <sc-if value="{{bActions}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; gap: 8px">
+              <sc-if value="{{bCanCall}}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{bCall}}" aria-label="Call" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #2A2A2A; background: #151515; color: #E8E8E8; font-family: inherit; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E8E8E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call
+                </button>
+              </sc-if>
+              <button onClick="{{bRecord}}" aria-label="Record a reply" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #2A2A2A; background: #151515; color: #E8E8E8; font-family: inherit; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E8E8E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Record
+              </button>
+              <button onClick="{{bType}}" aria-label="Type a reply" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #2A2A2A; background: #151515; color: #E8E8E8; font-family: inherit; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E8E8E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Type
+              </button>
+            </div>
+          </sc-if>
+          <sc-if value="{{bListening}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="display: flex; align-items: center; gap: 3px; height: 22px">
+                <sc-for list="{{bBars}}" as="x" hint-placeholder-count="6"><span style="width: 3px; height: {{x}}; border-radius: 2px; background: {{accent}}"></span></sc-for>
+              </span>
+              <span style="flex: 1; font-size: 13px; color: #B0B0B0">Listening…</span>
+              <button onClick="{{bStop}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: none; background: {{accent}}; color: #000; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Done</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{bDrafted}}" hint-placeholder-val="{{ false }}">
+            <div style="background: #181818; border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-size: 14px; line-height: 1.4">{{bDraftShown}}</div>
+            <div style="display: flex; gap: 8px">
+              <button onClick="{{bSend}}" style="height: 36px; padding: 0 18px; border-radius: 18px; border: none; background: {{accent}}; color: #000; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Send</button>
+              <button onClick="{{bRecord}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #2A2A2A; background: none; color: #B0B0B0; font-family: inherit; font-size: 13px; cursor: pointer">Re-record</button>
+              <button onClick="{{bEdit}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #2A2A2A; background: none; color: #B0B0B0; font-family: inherit; font-size: 13px; cursor: pointer">Edit</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{bTyping}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 8px">
+              <label for="breply" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Reply</label>
+              <input id="breply" autoFocus="{{ true }}" enterKeyHint="send" value="{{bDraftText}}" onChange="{{bOnDraft}}" placeholder="Reply…" style="flex: 1; min-width: 0; height: 40px; background: #000; border: 1px solid #2A2A2A; border-radius: 20px; padding: 0 14px; font-family: inherit; color: #E8E8E8; font-size: 14px; outline: none">
+              <button onClick="{{bSendTyped}}" aria-label="Send reply" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: {{accent}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 50%; bottom: 176px; transform: translateX(-50%); height: 36px; padding: 0 16px; border-radius: 18px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; z-index: 30">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+      {{toastText}}
+    </div>
+  </sc-if>
+
+  <sc-if value="{{shadeVisible}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,{{scrim}}); pointer-events: none"></div>
+    <div style="position: absolute; left: 0; top: 0; z-index: 21; transform: translateY({{shadeY}}); transition: {{shadeTr}}">
+      <dc-import name="Shade" mode="{{shadeMode}}" start="{{shadeStart}}" focus="{{focusId}}" accent="{{accent}}" items="{{items}}" dismiss="{{dismiss}}" clear="{{clear}}" close="{{closeShade}}" popups="{{popups}}" set-popups="{{setPopups}}" test-popup="{{testPopup}}" hint-size="390px,844px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C9A24D","options":["#C9A24D","#6FB08F","#7F9FD6","#B0B0B0"]},"simulate":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.pool = [
+      { id: 'dana', mono: 'W', app: 'WhatsApp', from: 'Dana', ago: 'now', call: true, text: 'Are we still on for dinner tonight? 8pm at the usual place?',
+        said: 'yes still on eight works I will bring dessert', draft: 'Yes, still on! 8 works for me. I’ll bring dessert.' },
+      { id: 'levi', mono: 'G', app: 'Gmail', from: 'Prof. Levi', ago: '18m', call: false, text: 'Reminder: assignment 3 is due Sunday. Office hours moved to 14:00.',
+        said: 'thanks I will come at two', draft: 'Thanks for the reminder, Professor. I’ll come by office hours at 14:00.' },
+      { id: 'mom', mono: 'W', app: 'WhatsApp', from: 'Mom', ago: '1h', call: true, text: 'Call me when you can',
+        said: 'calling you in an hour love you', draft: 'Hi Mom, I’ll call you in about an hour. Love you.' },
+      { id: 'yoni', mono: 'W', app: 'WhatsApp', from: 'Yoni', ago: 'now', call: true, text: 'Sending you the slides tonight. Can you review them by tomorrow morning?',
+        said: 'sure send them I will look tomorrow at nine', draft: 'Sure, send them over. I’ll go through them tomorrow at 9.' },
+      { id: 'noa', mono: 'W', app: 'WhatsApp', from: 'Noa', ago: 'now', call: true, text: 'Running 10 minutes late, sorry!',
+        said: 'no worries see you soon', draft: 'No worries, see you soon.' },
+      { id: 'bank', mono: 'G', app: 'Gmail', from: 'Bank Hapoalim', ago: 'now', call: false, text: 'Your monthly statement for November is ready.',
+        said: 'thanks', draft: 'Thanks, received.' },
+      { id: 'ori', mono: 'W', app: 'WhatsApp', from: 'Ori', ago: 'now', call: true, text: 'Basketball tonight at 9? We need one more player.',
+        said: 'I am in see you at nine', draft: 'I’m in, see you at 9!' }
+    ];
+    this.state = { bOpen: false, bMode: null, bPhase: null, bDraft: '', btick: 0, bDx: 0, bDrag: false, bOut: 0, focusId: null, bFade: false, homeBusy: false, page: 1, dx: 0, dragging: false, items: this.pool.slice(0, 3), next: 3, gone: [], banner: null, toast: '',
+      shade: null, side: 'notif', sDy: 0, sDrag: false, bForce: false, shadeStart: null,
+      popups: { on: true, apps: { WhatsApp: true, Messages: true, Gmail: false, Calendar: true }, preview: true, dur: 10, focusPause: true, quiet: true } };
+    this.isDown = false; this.moved = 0; this.axis = null; this.lastWheel = 0; this.gest = null;
+  }
+  componentDidMount() {
+    this.arrive = setInterval(() => {
+      if (this.props.simulate === false) return;
+      const s = this.state;
+      let i = s.next;
+      while (i < this.pool.length && s.gone.includes(this.pool[i].id)) i++;
+      if (i >= this.pool.length) return;
+      const n = this.pool[i];
+      const pop = s.popups;
+      const show = pop.on && pop.apps[n.app] !== false && !s.shade && !s.bOpen;
+      if (show) this.scheduleBanner(pop.dur);
+      this.setState({ items: [n, ...s.items.map((x) => x.ago === 'now' ? { ...x, ago: '1m' } : x)], next: i + 1, banner: show ? n : s.banner, bForce: false });
+    }, 9000);
+  }
+  componentWillUnmount() { clearInterval(this.arrive); clearTimeout(this.bannerT); clearTimeout(this.fadeT); clearTimeout(this.toastT); }
+  queue(patch) {
+    this.pend = { ...(this.pend || {}), ...patch };
+    if (!this.pRaf) this.pRaf = requestAnimationFrame(() => { this.pRaf = null; const p = this.pend; this.pend = null; if (p) this.setState(p); });
+  }
+  scheduleBanner(dur) {
+    clearTimeout(this.bannerT); clearTimeout(this.fadeT);
+    this.setState({ bFade: false });
+    this.fadeT = setTimeout(() => this.setState({ bFade: true }), dur * 1000 + 800);
+    this.bannerT = setTimeout(() => this.setState({ banner: null, bForce: false, bFade: false }), dur * 1000 + 800 + 1500);
+  }
+  setPage(n) { this.setState({ page: Math.max(0, Math.min(2, n)), dx: 0, dragging: false }); }
+  local(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const sc = r.width / 390 || 1;
+    return { x: (e.clientX - r.left) / sc, y: (e.clientY - r.top) / sc, sc };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#C9A24D';
+    const st = this.state;
+    const names = ['Today', 'Home', 'Apps'];
+    const flash = (msg) => {
+      clearTimeout(this.toastT);
+      this.toastT = setTimeout(() => this.setState({ toast: '' }), 2400);
+      this.setState({ toast: msg });
+    };
+    const shadeOpen = !!st.shade;
+    let y;
+    if (shadeOpen) y = Math.min(0, st.sDy);
+    else y = Math.min(0, -844 + st.sDy);
+    const visible = shadeOpen || (st.sDrag && st.sDy > 0);
+    const b = st.banner;
+    const bn = b || {};
+    const bOpen = !!st.bOpen && !!b;
+    const stopB = () => { clearInterval(this.bt); this.bt = null; clearTimeout(this.bAuto); };
+    const endBanner = (msg, id) => {
+      stopB();
+      if (msg) flash(msg);
+      if (id) this.setState({ items: this.state.items.filter((x) => x.id !== id), gone: [...this.state.gone, id] });
+      this.setState({ bOut: -1, bOpen: false, bMode: null, bPhase: null, bDraft: '' });
+      setTimeout(() => this.setState({ banner: null, bOut: 0, bDx: 0, bFade: false, bForce: false }), 320);
+    };
+    const startRec = () => {
+      stopB();
+      this.setState({ bMode: 'voice', bPhase: 'listening', btick: 0 });
+      this.bt = setInterval(() => this.setState({ btick: this.state.btick + 1 }), 150);
+      this.bAuto = setTimeout(() => { stopB(); this.setState({ bPhase: 'drafted' }); }, 2600);
+    };
+    return {
+      accent, items: st.items,
+      tx: 'translateX(' + (-st.page * 390 + st.dx) + 'px)',
+      tr: st.dragging ? 'none' : 'transform 300ms cubic-bezier(.2,.8,.2,1)',
+      go: (n) => this.setPage(n),
+      setBusy: (b) => { if (this.state.homeBusy !== b) this.setState({ homeBusy: b, banner: b ? null : this.state.banner }); },
+      dots: names.map((label, i) => ({ w: i === st.page ? '16px' : '5px', c: i === st.page ? '#E8E8E8' : '#3A3A3A' })),
+      dismiss: (id, msg) => {
+        if (id) this.setState({ items: this.state.items.filter((x) => x.id !== id), gone: [...this.state.gone, id] });
+        if (msg) flash(msg);
+      },
+      clear: () => this.setState({ gone: [...this.state.gone, ...this.state.items.map((x) => x.id)], items: [] }),
+      bX: st.bOut ? (st.bOut * 420) + 'px' : st.bDrag ? st.bDx + 'px' : (st.dragging ? Math.round(st.dx * 0.45) : (st.page === 2 ? -48 : st.page === 0 ? 48 : 0)) + 'px',
+      bOp: st.bOut ? '0' : st.bDrag ? String(Math.max(0.15, 1 - Math.abs(st.bDx) / 260)) : (st.bFade || st.page !== 1 || st.dragging) ? '0' : '1',
+      bDown: (e) => {
+        const el = e.currentTarget;
+        this.bMoved = 0;
+        if (e.target && e.target.closest && e.target.closest('[data-bact]')) { this.bd = null; return; }
+        this.bd = { x: e.clientX, el, id: e.pointerId, cap: false, sc: el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1 };
+      },
+      bMove: (e) => {
+        if (!this.bd) return;
+        const dx = (e.clientX - this.bd.x) / this.bd.sc;
+        this.bMoved = Math.max(this.bMoved, Math.abs(dx));
+        if (Math.abs(dx) > 6) {
+          if (!this.bd.cap) { this.bd.cap = true; try { this.bd.el.setPointerCapture(this.bd.id); } catch (_) {} }
+          this.setState({ bDrag: true, bDx: dx });
+        }
+      },
+      bUp: () => {
+        if (!this.bd) return;
+        this.bd = null;
+        if (!this.state.bDrag) return;
+        const dx = this.state.bDx;
+        if (Math.abs(dx) > 70) {
+          clearTimeout(this.bannerT); clearTimeout(this.fadeT);
+          this.setState({ bOut: dx > 0 ? 1 : -1, bDrag: false });
+          clearInterval(this.bt); clearTimeout(this.bAuto);
+          setTimeout(() => this.setState({ banner: null, bOut: 0, bDx: 0, bFade: false, bForce: false, bOpen: false, bMode: null, bPhase: null }), 320);
+        } else this.setState({ bDrag: false, bDx: 0 });
+      },
+      focusId: st.focusId || null,
+      bExp: bOpen, bActions: bOpen && !st.bMode,
+      bListening: bOpen && st.bMode === 'voice' && st.bPhase === 'listening',
+      bDrafted: bOpen && st.bMode === 'voice' && st.bPhase === 'drafted',
+      bTyping: bOpen && st.bMode === 'type',
+      bWs: bOpen ? 'normal' : 'nowrap',
+      bCanCall: bn.call !== false,
+      bDraftShown: bn.draft || 'Got it, thanks!',
+      bDraftText: st.bDraft,
+      bBars: Array.from({ length: 6 }, (_, i) => (5 + Math.round(Math.abs(Math.sin(st.btick * 0.9 + i * 1.4)) * 16)) + 'px'),
+      bCall: () => endBanner('Calling ' + (bn.from || '') + ' on WhatsApp…', bn.id),
+      bRecord: () => startRec(),
+      bStop: () => { stopB(); this.setState({ bPhase: 'drafted' }); },
+      bType: () => { stopB(); this.setState({ bMode: 'type', bPhase: null, bDraft: '' }); },
+      bEdit: () => { stopB(); this.setState({ bMode: 'type', bPhase: null, bDraft: bn.draft || 'Got it, thanks!' }); },
+      bOnDraft: (e) => this.setState({ bDraft: e.target.value }),
+      bSend: () => endBanner('Reply sent to ' + (bn.from || ''), bn.id),
+      bSendTyped: () => { if ((this.state.bDraft || '').trim()) endBanner('Reply sent to ' + (bn.from || ''), bn.id); },
+      bPE: (st.bFade || st.page !== 1 || st.dragging) ? 'none' : 'auto',
+      bTr: st.bOut ? 'transform 300ms cubic-bezier(.4,0,1,1), opacity 300ms ease-in' : st.bDrag ? 'none' : (!st.bFade && (st.page !== 1 || st.dragging)) ? 'opacity 220ms ease-out' : 'opacity 1400ms cubic-bezier(.4,0,.2,1), transform 1400ms cubic-bezier(.4,0,.2,1)',
+      bShift: st.bFade ? '-8px' : '0px',
+      showBanner: !!b && !st.homeBusy && (!shadeOpen || st.bForce),
+      bMono: b ? b.mono : '', bFrom: b ? b.from : '', bApp: b ? b.app : '', bText: b ? (st.popups.preview ? b.text : 'New message') : '',
+      popups: st.popups,
+      setPopups: (patch) => this.setState({ popups: { ...this.state.popups, ...patch } }),
+      testPopup: () => {
+        const p = this.state.popups;
+        this.scheduleBanner(p.dur);
+        this.setState({ banner: { mono: 'W', app: 'WhatsApp', from: 'Test', text: 'This is how a pop-up will look.' }, bForce: true });
+      },
+      openFromBanner: (e) => {
+        if (e && e.target && e.target.closest && e.target.closest('[data-bact]')) return;
+        if (this.bMoved > 6) { this.bMoved = 0; return; }
+        if (this.state.bOpen) {
+          stopB();
+          this.setState({ bOpen: false, bMode: null, bPhase: null, bDraft: '' });
+          this.scheduleBanner(st.popups.dur);
+          return;
+        }
+        clearTimeout(this.bannerT); clearTimeout(this.fadeT);
+        this.setState({ bOpen: true, bMode: null, bPhase: null, bFade: false });
+      },
+      toast: !!st.toast, toastText: st.toast,
+      shadeVisible: visible,
+      shadeMode: shadeOpen ? st.shade : st.side,
+      shadeY: y + 'px',
+      shadeTr: st.sDrag ? 'none' : 'transform 320ms cubic-bezier(.2,.8,.2,1)',
+      scrim: String(Math.max(0, Math.min(0.6, (844 + y) / 844 * 0.6))),
+      closeShade: () => this.setState({ shade: null, sDy: 0, sDrag: false, shadeStart: null, focusId: null }),
+      shadeStart: st.shadeStart,
+      openSettings: () => { clearTimeout(this.bannerT); this.setState({ banner: null, shade: 'qs', side: 'qs', sDy: 0, shadeStart: 'settings' }); },
+      openNotifs: () => { clearTimeout(this.bannerT); this.setState({ banner: null, shade: 'notif', side: 'notif', sDy: 0, focusId: null }); },
+      down: (e) => {
+        const p = this.local(e);
+        this.sx = e.clientX; this.sy = e.clientY; this.sc = p.sc;
+        this.moved = 0; this.axis = null; this.isDown = true; this.gest = null;
+        if (this.state.shade) {
+          const t0 = e.target;
+          if (p.y > 844 - 56) { this.gest = 'shadeClose'; return; }
+          if (t0 && t0.closest && t0.closest('input,textarea,[data-qsgrid]')) { this.isDown = false; return; }
+          const zone = t0 && t0.closest ? t0.closest('[data-scrollzone]') : null;
+          if (zone && zone.scrollHeight > zone.clientHeight + 2) { this.isDown = false; return; }
+          this.gest = 'shadeCloseSoft';
+          return;
+        }
+        if (p.y < 44) { this.gest = 'shadeOpen'; this.side = p.x < 195 ? 'notif' : 'qs'; return; }
+        const t = e.target;
+        if (t && t.closest && t.closest('input,textarea,[data-noswipe]')) { this.isDown = false; return; }
+        this.gest = 'pager';
+      },
+      move: (e) => {
+        if (!this.isDown) return;
+        const dx = (e.clientX - this.sx) / this.sc, dy = (e.clientY - this.sy) / this.sc;
+        if (this.gest === 'shadeCloseSoft') {
+          if (!this.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) this.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if (this.axis === 'x' || (this.axis === 'y' && dy > 0 && !this.state.sDrag)) { this.isDown = false; return; }
+          if (this.axis === 'y') {
+            this.moved = Math.max(this.moved, Math.abs(dy));
+            this.queue({ sDy: Math.min(0, dy), sDrag: true });
+          }
+          return;
+        }
+        if (this.gest === 'shadeOpen' || this.gest === 'shadeClose') {
+          this.moved = Math.max(this.moved, Math.abs(dy));
+          if (this.moved > 6) this.queue({ sDy: dy, sDrag: true, side: this.side || this.state.side });
+          return;
+        }
+        if (!this.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) this.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (this.axis !== 'x') return;
+        this.moved = Math.abs(dx);
+        const pg = this.state.page;
+        const edge = (pg === 0 && dx > 0) || (pg === 2 && dx < 0);
+        this.queue({ dx: edge ? dx * 0.3 : dx, dragging: true });
+      },
+      up: () => {
+        if (!this.isDown) return;
+        this.isDown = false;
+        const pd = this.pend || {};
+        this.pend = null;
+        if (this.pRaf) { cancelAnimationFrame(this.pRaf); this.pRaf = null; }
+        if (this.gest === 'shadeOpen') {
+          const dy = pd.sDy !== undefined ? pd.sDy : this.state.sDy;
+          if (this.moved > 6) this.setState({ shade: dy > 120 ? this.side : null, sDy: 0, sDrag: false, shadeStart: null, focusId: null });
+          return;
+        }
+        if (this.gest === 'shadeClose' || this.gest === 'shadeCloseSoft') {
+          const dy = pd.sDy !== undefined ? pd.sDy : this.state.sDy;
+          if (this.moved > 6) this.setState({ shade: dy < -120 ? null : this.state.shade, sDy: 0, sDrag: false, shadeStart: dy < -120 ? null : this.state.shadeStart });
+          return;
+        }
+        if (this.axis !== 'x') { if (pd.dragging || this.state.dragging) this.setState({ dx: 0, dragging: false }); return; }
+        const d = pd.dx !== undefined ? pd.dx : this.state.dx, pg = this.state.page;
+        this.setPage(d < -60 ? pg + 1 : d > 60 ? pg - 1 : pg);
+      },
+      guard: (e) => {
+        if (this.moved > 8) { e.preventDefault(); e.stopPropagation(); }
+        this.moved = 0;
+      },
+      wheel: (e) => {
+        if (this.state.shade) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 20) return;
+        const now = Date.now();
+        if (now - this.lastWheel < 500) return;
+        this.lastWheel = now;
+        this.setPage(this.state.page + (e.deltaX > 0 ? 1 : -1));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

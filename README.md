@@ -66,4 +66,4 @@ android/           reserved for the Android app (empty for now)
 
 A personal project by Ofir Kabel, started December 2026: a launcher to stop drifting into YouTube and endless scrolling, and to put time into goals instead.
 
-Private repository, all rights reserved.
+Released under the [MIT License](LICENSE).

@@ -1,0 +1,109 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Apps.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Right: Apps \u2192",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Focus.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Focus mode",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Friction.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Friction \u2013 YouTube",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Home",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "\u25b6 Swipe prototype \u2013 play this",
+      "w": 390,
+      "x": -520,
+      "y": 0
+    },
+    "Productivity.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "\u2190 Left: Today",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Shade.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Pull-down shade (top-left: notifications \u00b7 top-right: controls)",
+      "w": 390,
+      "x": 470,
+      "y": 964
+    },
+    "Week.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Today \u203a Week calendar",
+      "w": 390,
+      "x": 0,
+      "y": 964
+    },
+    "Hurdle.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Countdown hurdle (distraction apps)",
+      "w": 390,
+      "x": 1410,
+      "y": 964
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-03T11:22:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "flow": {
+      "kind": "title1",
+      "maxW": 2790,
+      "text": "Lifetime Launcher \u00b7 Today \u2190 Home \u2192 Apps",
+      "w": 240,
+      "x": -520,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Productivity.dc.html",
+    "Week.dc.html",
+    "Home.dc.html",
+    "Shade.dc.html",
+    "Apps.dc.html",
+    "Friction.dc.html",
+    "Focus.dc.html",
+    "Hurdle.dc.html"
+  ],
+  "pages": [],
+  "title": "Lifetime Launcher \u2013 \u05e2\u05d9\u05e6\u05d5\u05d1"
+}

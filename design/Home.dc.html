@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-home="true" onPointerMove="{{dockMove}}" onPointerUp="{{dockEnd}}" onPointerLeave="{{dockEnd}}" onPointerCancel="{{dockEnd}}" style="width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #E8E8E8; font-family: Inter, sans-serif; padding: 60px 24px 28px; display: flex; flex-direction: column; gap: 22px; position: relative; flex-shrink: 0; overflow: hidden">
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; flex-shrink: 0">
+    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px">14:49</div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #B0B0B0">
+      <span>Thursday, December 3</span>
+      <span style="color: #3A3A3A">·</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11.1 3.5 3.5 0 0 0 7 18z"/></svg>
+      <span style="color: #E8E8E8; font-family: 'Space Grotesk', sans-serif">17°</span>
+    </div>
+    <div style="font-size: 13px; color: #8C8C8C"><span style="color: {{accent}}">Today</span> · Finish the home screen design</div>
+  </div>
+
+  <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <div style="flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; color: #8C8C8C">
+        <span style="font-size: 11px; letter-spacing: 2px; font-weight: 500">{{notifTitle}}</span>
+        <span style="display: flex; gap: 4px">
+          <sc-for list="{{monos}}" as="m" hint-placeholder-count="4">
+            <span style="width: 20px; height: 20px; border-radius: 6px; background: #161616; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: #B0B0B0">{{m}}</span>
+          </sc-for>
+        </span>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 50%; bottom: 132px; transform: translateX(-50%); height: 36px; padding: 0 16px; border-radius: 18px; background: #1A1A1A; border: 1px solid #2A2A2A; display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; z-index: 40">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+      {{toastText}}
+    </div>
+  </sc-if>
+
+  <div style="margin-top: auto; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between">
+      <button onClick="{{goToday}}" style="background: none; border: none; padding: 0; font-family: inherit; font-size: 12px; color: #8C8C8C; min-height: 44px; cursor: pointer">‹ Today</button>
+      <button onClick="{{goApps}}" style="background: none; border: none; padding: 0; font-family: inherit; font-size: 12px; color: #8C8C8C; min-height: 44px; cursor: pointer">Apps ›</button>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="position: relative; width: 60px; height: 60px">
+        <span style="position: absolute; left: 50%; top: 50%; width: {{phoneRing}}; height: {{phoneRing}}; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #2A2A2A; pointer-events: none; transition: {{phoneRingTr}}"></span>
+        <button data-noswipe="true" onPointerDown="{{phoneGrab}}" onClick="{{phoneTap}}" aria-label="Phone (swipe to open)" style="position: absolute; inset: 0; width: 60px; height: 60px; border-radius: 50%; background: {{phoneBg}}; border: 1px solid #1F1F1F; display: flex; align-items: center; justify-content: center; padding: 0; cursor: grab; touch-action: none; transform: translate({{phoneTx}}, {{phoneTy}}); transition: {{phoneTr}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8E8E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </button>
+      </span>
+      <button data-noswipe="true" onPointerDown="{{qGrab}}" onClick="{{qTap}}" aria-label="Quick actions (swipe up)" style="flex: 1; height: 60px; background: none; border: none; padding: 0 0 6px; cursor: grab; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; font-family: inherit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        <span style="width: 36px; height: 4px; border-radius: 2px; background: #2A2A2A"></span>
+      </button>
+      <span style="position: relative; width: 60px; height: 60px">
+        <span style="position: absolute; left: 50%; top: 50%; width: {{camRing}}; height: {{camRing}}; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #2A2A2A; pointer-events: none; transition: {{camRingTr}}"></span>
+        <button data-noswipe="true" onPointerDown="{{camGrab}}" onClick="{{camTap}}" aria-label="Camera (swipe to open)" style="position: absolute; inset: 0; width: 60px; height: 60px; border-radius: 50%; background: {{camBg}}; border: 1px solid #1F1F1F; display: flex; align-items: center; justify-content: center; padding: 0; cursor: grab; touch-action: none; transform: translate({{camTx}}, {{camTy}}); transition: {{camTr}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8E8E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+
+  <button onClick="{{qClose}}" aria-label="Close quick actions" style="position: absolute; inset: 0; z-index: 14; background: rgba(0,0,0,{{qScrim}}); border: none; padding: 0; pointer-events: {{qPE}}; transition: {{qScrimTr}}"></button>
+  <div data-noswipe="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 480px; z-index: 15; box-sizing: border-box; border-radius: 28px 28px 0 0; background: #0E0E0E; border-top: 1px solid #1F1F1F; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px; transform: translate3d(0, {{sheetY}}, 0); will-change: transform; transition: {{sheetTr}}; pointer-events: {{qPE}}">
+    <div onPointerDown="{{qGrabClose}}" style="height: 36px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; flex-shrink: 0"><span style="width: 40px; height: 4px; border-radius: 2px; background: #2E2E2E"></span></div>
+    <div style="font-size: 11px; letter-spacing: 2px; color: #8C8C8C; font-weight: 500">QUICK ACTIONS</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+      <sc-for list="{{shortcuts}}" as="s" hint-placeholder-count="5">
+        <button onClick="{{s.run}}" style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 14px; border-radius: 16px; border: 1px {{s.bstyle}} #262626; background: {{s.bg}}; color: {{s.color}}; font-family: inherit; text-align: left; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{s.stroke}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{s.icon}}"/></svg>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px">{{s.name}}</span><span style="font-size: 11px; color: #8C8C8C">{{s.sub}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="margin-top: auto; border-radius: 18px; background: #141414; padding: 12px 14px; display: flex; align-items: center; gap: 14px; min-height: 76px">
+      <button onClick="{{recToggle}}" aria-label="{{recLabel}}" style="width: 52px; height: 52px; border-radius: 26px; border: 1px solid {{micBorder}}; background: {{micBg}}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; flex-shrink: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{micStroke}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+      </button>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <sc-if value="{{recIdle}}" hint-placeholder-val="{{ true }}">
+          <span style="font-size: 14px">Capture an idea</span>
+          <span style="font-size: 12px; color: #8C8C8C">Just talk. It lands in Notion · Ideas.</span>
+        </sc-if>
+        <sc-if value="{{recListening}}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; align-items: center; gap: 3px; height: 22px">
+            <sc-for list="{{rbars}}" as="b" hint-placeholder-count="6"><span style="width: 4px; height: {{b}}; border-radius: 2px; background: {{accent}}"></span></sc-for>
+          </span>
+          <span style="font-size: 12px; color: #8C8C8C">Listening… tap to save</span>
+        </sc-if>
+        <sc-if value="{{recSaved}}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Saved to Notion · Ideas</span>
+          <span style="font-size: 12px; color: #8C8C8C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">“{{ideaText}}”</span>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{launched}}" hint-placeholder-val="{{ false }}">
+    <div data-noswipe="true" style="position: absolute; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; padding: 60px 24px 32px; box-sizing: border-box">
+      <sc-if value="{{isPhone}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 26px; font-weight: 500; margin-bottom: 8px; flex-shrink: 0">{{phoneTitle}}</div>
+          <div data-scrollzone="true" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px">
+          <sc-if value="{{tabRecents}}" hint-placeholder-val="{{ true }}">
+          <div style="font-size: 11px; letter-spacing: 2px; color: #8C8C8C; font-weight: 500; margin-bottom: 4px">RECENTS</div>
+          <sc-for list="{{recents}}" as="r" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #121212">
+              <span style="width: 32px; height: 32px; border-radius: 16px; background: #161616; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B0B0B0">{{r.m}}</span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{r.name}}</span><span style="font-size: 12px; color: #8C8C8C">{{r.sub}}</span></span>
+            </div>
+          </sc-for>
+          <button onClick="{{showKeypad}}" aria-label="Open keypad" style="position: sticky; bottom: 4px; align-self: flex-end; margin-top: auto; width: 56px; height: 56px; border-radius: 28px; border: none; background: {{accent}}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h3v3H5zM10.5 5h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zM10.5 10.5h3v3h-3zM16 10.5h3v3h-3zM5 16h3v3H5zM10.5 16h3v3h-3zM16 16h3v3h-3z"/></svg>
+          </button>
+          </sc-if>
+
+          <sc-if value="{{tabContacts}}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{contacts}}" as="c" hint-placeholder-count="6">
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #121212">
+              <span style="width: 36px; height: 36px; border-radius: 18px; background: #161616; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #B0B0B0">{{c.m}}</span>
+              <span style="flex: 1; font-size: 15px">{{c.name}}</span>
+              <button onClick="{{c.call}}" aria-label="{{c.label}}" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #1F1F1F; background: #111; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8E8E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              </button>
+            </div>
+          </sc-for>
+          </sc-if>
+
+          <sc-if value="{{tabDial}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: auto; min-height: 64px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 300; font-size: 34px; letter-spacing: 1px; color: {{dialColor}}">{{dialText}}</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px">
+            <sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+              <button onClick="{{k.press}}" aria-label="{{k.d}}" style="height: 58px; border-radius: 29px; border: none; background: #0E0E0E; color: #E8E8E8; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 300; cursor: pointer">{{k.d}}</button>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 28px; padding-top: 10px">
+            <button onClick="{{hideKeypad}}" aria-label="Hide keypad" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: none; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button onClick="{{dialCall}}" aria-label="Call" style="width: 64px; height: 64px; border-radius: 32px; border: none; background: {{accent}}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            </button>
+            <button onClick="{{dialBack}}" aria-label="Delete digit" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: none; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12zM12 9l5 6M17 9l-5 6"/></svg>
+            </button>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{tabMessages}}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{threads}}" as="t" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 64px; border-bottom: 1px solid #121212">
+              <span style="width: 36px; height: 36px; border-radius: 18px; background: #161616; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #B0B0B0; flex-shrink: 0">{{t.m}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 15px">{{t.name}}</span>
+                <span style="font-size: 13px; color: {{t.color}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.text}}</span>
+              </span>
+              <span style="font-size: 11px; color: #6A6A6A">{{t.ago}}</span>
+            </div>
+          </sc-for>
+          </sc-if>
+          </div>
+
+          <div style="flex-shrink: 0; display: flex; border-top: 1px solid #161616; padding-top: 6px">
+            <sc-for list="{{phoneTabs}}" as="t" hint-placeholder-count="4">
+              <button onClick="{{t.pick}}" aria-label="{{t.label}}" style="flex: 1; height: 56px; background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{t.color}}; font-family: inherit; font-size: 11px; cursor: pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.color}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"/></svg>
+                {{t.label}}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{isCam}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; margin: -60px -24px 0; background: #0B0B0B; display: flex; align-items: center; justify-content: center; color: #3A3A3A; font-size: 13px; letter-spacing: 2px">CAMERA VIEWFINDER</div>
+        <div style="display: flex; align-items: center; justify-content: center; padding-top: 24px">
+          <span style="width: 72px; height: 72px; border-radius: 36px; border: 3px solid #E8E8E8; display: flex; align-items: center; justify-content: center"><span style="width: 58px; height: 58px; border-radius: 29px; background: #E8E8E8"></span></span>
+        </div>
+      </sc-if>
+      <button onClick="{{closeLaunch}}" style="position: absolute; top: 52px; right: 20px; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #2A2A2A; background: #111; color: #B0B0B0; font-family: inherit; font-size: 13px; cursor: pointer">Home</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C9A24D","options":["#C9A24D","#6FB08F","#7F9FD6","#B0B0B0"]},"go":{"editor":null,"tsType":"(page: number) => void"},"items":{"editor":null},"dismiss":{"editor":null},"clear":{"editor":null},"shade":{"editor":null},"settings":{"editor":null},"busy":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { open: false, dragDy: 0, dragging: false, active: null, mode: null, phase: null, words: 0, tick: 0, draft: '', gone: [], toast: '', qs: false, qd: null, rec: null, rtick: 0 };
+    this.drag = null;
+    this.notifs = [
+      { id: 'dana', mono: 'W', app: 'WhatsApp', from: 'Dana', ago: '2m', call: true, text: 'Are we still on for dinner tonight? 8pm at the usual place?',
+        said: 'yes still on eight works I will bring dessert', draft: 'Yes, still on! 8 works for me. I’ll bring dessert.' },
+      { id: 'levi', mono: 'G', app: 'Gmail', from: 'Prof. Levi', ago: '18m', call: false, text: 'Reminder: assignment 3 is due Sunday. Office hours moved to 14:00.',
+        said: 'thanks I will come at two', draft: 'Thanks for the reminder, Professor. I’ll come by office hours at 14:00.' },
+      { id: 'mom', mono: 'W', app: 'WhatsApp', from: 'Mom', ago: '1h', call: true, text: 'Call me when you can',
+        said: 'calling you in an hour love you', draft: 'Hi Mom, I’ll call you in about an hour. Love you.' },
+      { id: 'yoni', mono: 'W', app: 'WhatsApp', from: 'Yoni', ago: '2h', call: true, text: 'Sending you the slides tonight. Can you review them by tomorrow morning?',
+        said: 'sure send them I will look tomorrow at nine', draft: 'Sure, send them over. I’ll go through them tomorrow at 9.' },
+      { id: 'bank', mono: 'G', app: 'Gmail', from: 'Bank Hapoalim', ago: '3h', call: false, text: 'Your monthly statement for November is ready.',
+        said: 'thanks', draft: 'Thanks, received.' }
+    ];
+  }
+  componentDidUpdate() {
+    const b = !!this.state.launched || !!this.state.qs;
+    if (b !== this.busy) { this.busy = b; if (this.props.busy) this.props.busy(b); }
+  }
+  componentWillUnmount() { clearInterval(this.rt); this.stop(); clearTimeout(this.toastT); clearTimeout(this.hintT); }
+  stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+  renderVals() {
+    const accent = this.props.accent ?? '#C9A24D';
+    const go = this.props.go;
+    const st = this.state;
+    const MAX = 410;
+    const ext = Array.isArray(this.props.items);
+    const live = ext ? this.props.items : this.notifs.filter((n) => !st.gone.includes(n.id));
+    const isOpen = st.open && live.length > 0;
+    const base = isOpen ? MAX : 0;
+    const h = Math.max(0, Math.min(MAX, base + st.dragDy));
+    const activeN = live.find((n) => n.id === st.active);
+    const shown = activeN ? [activeN] : live;
+    const flash = (text) => {
+      clearTimeout(this.toastT);
+      this.toastT = setTimeout(() => this.setState({ toast: '' }), 2400);
+      return text;
+    };
+    const reset = { active: null, mode: null, phase: null, draft: '' };
+    const done = (n) => {
+      this.stop();
+      if (ext && this.props.dismiss) { this.props.dismiss(n.id, 'Reply sent to ' + n.from); this.setState(reset); return; }
+      this.setState({ ...reset, gone: [...this.state.gone, n.id], toast: flash('Reply sent to ' + n.from) });
+    };
+    const say = (msg) => {
+      if (ext && this.props.dismiss) { this.props.dismiss(null, msg); return {}; }
+      return { toast: flash(msg) };
+    };
+    const startVoice = (n) => {
+      this.stop();
+      const words = n.said.split(' ');
+      this.setState({ active: n.id, mode: 'voice', phase: 'listening', words: 0, tick: 0 });
+      this.timer = setInterval(() => {
+        const s = this.state;
+        if (s.words >= words.length && s.tick > words.length * 2 + 4) { this.stop(); this.setState({ phase: 'drafted' }); return; }
+        this.setState({ tick: s.tick + 1, words: Math.min(words.length, s.words + (s.tick % 2 ? 1 : 0)) });
+      }, 150);
+    };
+    const cards = shown.map((n) => {
+      const isActive = st.active === n.id;
+      const listening = isActive && st.mode === 'voice' && st.phase === 'listening';
+      return {
+        ...n,
+        canCall: n.call,
+        border: isActive ? '#2E2E2E' : '#1A1A1A',
+        callLabel: 'Call ' + n.from + ' on WhatsApp',
+        voiceLabel: listening ? 'Stop recording' : 'Record a reply to ' + n.from,
+        typeLabel: 'Type a reply to ' + n.from,
+        micBg: listening ? accent : '#111', micBorder: listening ? accent : '#2A2A2A', micStroke: listening ? '#000' : '#E8E8E8',
+        listening,
+        drafted: isActive && st.mode === 'voice' && st.phase === 'drafted',
+        typing: isActive && st.mode === 'type',
+        call: () => { this.stop(); this.setState({ ...reset, ...say('Calling ' + n.from + ' on WhatsApp…') }); },
+        voice: () => { if (listening) { this.stop(); this.setState({ phase: 'drafted' }); } else startVoice(n); },
+        type: () => { this.stop(); this.setState({ active: n.id, mode: 'type', phase: null, draft: isActive && st.phase === 'drafted' ? n.draft : '' }); },
+        send: () => done(n),
+        sendTyped: () => { if ((this.state.draft || '').trim()) done(n); }
+      };
+    });
+    const words = activeN ? activeN.said.split(' ') : [];
+
+    const R = 80;
+    const dk = st.dock || null;
+    const dockVals = {};
+    ['phone', 'cam'].forEach((k) => {
+      const on = dk && dk.key === k;
+      const dx = on ? dk.dx : 0, dy = on ? dk.dy : 0;
+      const dist = Math.min(R, Math.hypot(dx, dy));
+      const sc = dist && Math.hypot(dx, dy) ? dist / Math.hypot(dx, dy) : 0;
+      dockVals[k + 'Tx'] = (dx * sc) + 'px';
+      dockVals[k + 'Ty'] = (dy * sc) + 'px';
+      dockVals[k + 'Tr'] = on ? 'none' : 'transform 250ms cubic-bezier(.2,.8,.2,1)';
+      dockVals[k + 'Ring'] = on ? (60 + dist * 2) + 'px' : '60px';
+      dockVals[k + 'RingTr'] = on ? 'none' : 'width 250ms, height 250ms';
+      dockVals[k + 'Bg'] = on && dist >= R ? accent : '#111111';
+      dockVals[k + 'Grab'] = (e) => {
+        const root = e.currentTarget.closest('[data-home]');
+        const scl = root && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth : 1;
+        this.dockDrag = { key: k, x: e.clientX, y: e.clientY, sc: scl || 1, moved: 0 };
+      };
+      dockVals[k + 'Tap'] = () => {
+        if (this.dockMoved) { this.dockMoved = false; return; }
+        this.setState({ hint: true });
+        clearTimeout(this.hintT);
+        this.hintT = setTimeout(() => this.setState({ hint: false }), 1600);
+      };
+    });
+    const hintVals = st.hint ? { toast: true, toastText: 'Swipe the icon to open' } : {};
+    const pt = st.phoneTab || 'recents';
+    const dial = st.dial || '';
+    const callMsg = (name) => this.setState({ toast: flash('Calling ' + name + '…') });
+    const DIG = [['1', ''], ['2', ''], ['3', ''], ['4', ''], ['5', ''], ['6', ''], ['7', ''], ['8', ''], ['9', ''], ['*', ''], ['0', ''], ['#', '']];
+    const phoneVals = {
+      phoneTitle: { recents: 'Phone', contacts: 'Contacts', dial: 'Dial', messages: 'Messages' }[pt],
+      tabRecents: pt === 'recents' && !st.keypad, tabContacts: pt === 'contacts', tabDial: pt === 'recents' && !!st.keypad, tabMessages: pt === 'messages',
+      showKeypad: () => this.setState({ keypad: true }),
+      hideKeypad: () => this.setState({ keypad: false }),
+      phoneTabs: [
+        ['recents', 'Calls', 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'],
+        ['contacts', 'Contacts', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
+        ['messages', 'Messages', 'M4 5h16v11H9l-5 4z']
+      ].map(([id, label, icon]) => ({ label, icon, color: pt === id ? accent : '#8C8C8C', pick: () => this.setState({ phoneTab: id, keypad: false }) })),
+      contacts: ['Dana', 'Mom', 'Noa', 'Ori', 'Prof. Levi', 'Yoni'].map((name) => ({ name, m: name[0], label: 'Call ' + name, call: () => callMsg(name) })),
+      threads: [
+        { name: 'Dana', text: 'Are we still on for dinner tonight?', ago: '2m', unread: true },
+        { name: 'Mom', text: 'Call me when you can', ago: '1h', unread: true },
+        { name: 'Yoni', text: 'Sending you the slides tonight', ago: '2h', unread: false },
+        { name: 'Noa', text: 'See you soon', ago: 'Tue', unread: false }
+      ].map((t) => ({ ...t, m: t.name[0], color: t.unread ? '#E8E8E8' : '#8C8C8C' })),
+      keys: DIG.map(([d]) => ({ d, press: () => { if ((this.state.dial || '').length < 15) this.setState({ dial: (this.state.dial || '') + d }); } })),
+      dialText: dial || 'Enter a number',
+      dialColor: dial ? '#E8E8E8' : '#3A3A3A',
+      dialBack: () => this.setState({ dial: (this.state.dial || '').slice(0, -1) }),
+      dialCall: () => { if (this.state.dial) callMsg(this.state.dial); }
+    };
+    const SH = 480;
+    const qOpen = !!st.qs;
+    const qd = st.qd;
+    const sheetPx = qOpen ? Math.max(0, qd || 0) : (qd != null ? Math.max(0, SH + qd) : SH);
+    const quick = (msg) => this.setState({ qs: false, toast: flash(msg) });
+    const stopRec = () => { clearInterval(this.rt); this.rt = null; };
+    const tile = (name, sub, icon, run, add) => ({ name, sub, icon, run, bstyle: add ? 'dashed' : 'solid', bg: add ? 'transparent' : '#141414', color: add ? '#8C8C8C' : '#E8E8E8', stroke: add ? '#6A6A6A' : '#B0B0B0' });
+    const sheetVals = {
+      qScrim: String(Math.max(0, Math.min(0.6, (1 - sheetPx / SH) * 0.6))),
+      qScrimTr: st.qd != null ? 'none' : 'background 650ms',
+      qPE: qOpen || st.qd != null ? 'auto' : 'none',
+      sheetY: sheetPx + 'px',
+      sheetTr: st.qd != null ? 'none' : 'transform 650ms cubic-bezier(.3,.7,.2,1)',
+      qClose: () => { stopRec(); this.setState({ qs: false, qd: null, rec: null }); },
+      qGrab: (e) => {
+        const root = e.currentTarget.closest('[data-home]');
+        const scl = root && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth : 1;
+        this.qDrag = { mode: 'open', x: e.clientX, y: e.clientY, sc: scl || 1, moved: 0 };
+      },
+      qGrabClose: (e) => {
+        const root = e.currentTarget.closest('[data-home]');
+        const scl = root && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth : 1;
+        this.qDrag = { mode: 'close', x: e.clientX, y: e.clientY, sc: scl || 1, moved: 0 };
+      },
+      qTap: () => { if (this.qMoved) { this.qMoved = false; return; } this.setState({ qs: true }); },
+      shortcuts: [
+        tile('Focus mix', 'Spotify playlist', 'M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z', () => quick('Playing “Focus mix” on Spotify')),
+        tile('Deep work', 'Start 25 min focus', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2M9 2h6', () => quick('Focus started · 25:00')),
+        tile('Call Mom', 'WhatsApp', 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z', () => quick('Calling Mom on WhatsApp…')),
+        tile('Walk home', 'Navigate', 'M12 3l7 18-7-4-7 4z', () => quick('Navigation started')),
+        tile('Add shortcut', 'Playlist, app, contact', 'M12 5v14M5 12h14', () => quick('Pick an action to add'), true)
+      ],
+      recIdle: !st.rec,
+      recListening: st.rec === 'listening',
+      recSaved: st.rec === 'saved',
+      recLabel: st.rec === 'listening' ? 'Stop and save to Notion' : 'Record an idea',
+      micBg: st.rec === 'listening' ? accent : '#111111',
+      micBorder: st.rec === 'listening' ? accent : '#2A2A2A',
+      micStroke: st.rec === 'listening' ? '#000' : '#E8E8E8',
+      ideaText: 'Suggest a short walk after every long focus session',
+      rbars: Array.from({ length: 6 }, (_, i) => (5 + Math.round(Math.abs(Math.sin(st.rtick * 0.9 + i * 1.4)) * 16)) + 'px'),
+      recToggle: () => {
+        if (this.state.rec === 'listening') { stopRec(); this.setState({ rec: 'saved' }); return; }
+        stopRec();
+        this.setState({ rec: 'listening', rtick: 0 });
+        this.rt = setInterval(() => this.setState({ rtick: this.state.rtick + 1 }), 150);
+      }
+    };
+    return {
+      accent, cards,
+      listH: h + 'px',
+      listTr: st.dragging ? 'none' : 'height 320ms cubic-bezier(.2,.8,.2,1)',
+      chevron: isOpen ? '180deg' : '0deg',
+      notifTitle: live.length ? 'NOTIFICATIONS · ' + live.length : 'ALL CAUGHT UP',
+      headerLabel: 'Open notifications',
+      openShade: () => { if (this.props.shade) this.props.shade(); },
+      openSettings: () => { if (this.props.settings) this.props.settings(); },
+      monos: live.slice(0, 4).map((n) => n.mono),
+      monoOpacity: isOpen ? '0' : '1',
+      showClear: isOpen,
+      grab: (e) => {
+        const root = e.currentTarget.closest('[data-home]');
+        const scale = root && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth : 1;
+        this.drag = { y: e.clientY, scale: scale || 1, moved: 0 };
+      },
+      dragMove: (e) => {
+        const d = this.drag;
+        if (!d) return;
+        const dy = (e.clientY - d.y) / d.scale;
+        d.moved = Math.max(d.moved, Math.abs(dy));
+        if (d.moved > 6) this.setState({ dragDy: dy, dragging: true });
+      },
+      dragEnd: () => {
+        const d = this.drag;
+        if (!d) return;
+        this.drag = null;
+        if (d.moved <= 6) return;
+        this.justDragged = true;
+        setTimeout(() => { this.justDragged = false; }, 60);
+        const dy = this.state.dragDy;
+        const open = isOpen ? dy > -80 : dy > 80;
+        this.setState({ open, dragDy: 0, dragging: false });
+      },
+      tapHeader: () => {
+        if (this.justDragged || !live.length) return;
+        this.stop();
+        this.setState({ ...reset, open: !isOpen });
+      },
+      clearLabel: activeN ? 'Close' : 'Clear all',
+      clearAll: () => {
+        this.stop();
+        if (activeN) this.setState(reset);
+        else if (ext && this.props.clear) { this.props.clear(); this.setState({ ...reset, open: false }); }
+        else this.setState({ ...reset, gone: this.notifs.map((n) => n.id), open: false });
+      },
+      showAllBtn: !!activeN && live.length > 1,
+      showAllLabel: 'Show all ' + live.length,
+      showAll: () => { this.stop(); this.setState(reset); },
+      bars: Array.from({ length: 6 }, (_, i) => (5 + Math.round(Math.abs(Math.sin(st.tick * 0.9 + i * 1.4)) * 16)) + 'px'),
+      heard: words.slice(0, st.words).join(' ') + '…',
+      draftText: st.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      toast: !!st.toast || !!st.hint, toastText: st.hint ? 'Swipe the icon to open' : st.toast,
+      goToday: () => { if (go) go(0); },
+      goApps: () => { if (go) go(2); },
+      ...dockVals,
+      dockMove: (e) => {
+        const q = this.qDrag;
+        if (q) {
+          const ne = e.nativeEvent || e;
+          const pts = ne.getCoalescedEvents ? ne.getCoalescedEvents() : [];
+          const last = pts.length ? pts[pts.length - 1] : e;
+          const qy = (last.clientY - q.y) / q.sc;
+          q.moved = Math.max(q.moved, Math.abs(qy));
+          q.last = qy;
+          if (q.moved > 4 && !this.qRaf) {
+            this.qRaf = requestAnimationFrame(() => { this.qRaf = null; if (this.qDrag) this.setState({ qd: this.qDrag.last }); });
+          }
+          return;
+        }
+        const d = this.dockDrag;
+        if (!d) return;
+        const dx = (e.clientX - d.x) / d.sc, dy = (e.clientY - d.y) / d.sc;
+        d.moved = Math.max(d.moved, Math.hypot(dx, dy));
+        if (d.moved > 4) this.setState({ dock: { key: d.key, dx, dy } });
+      },
+      dockEnd: () => {
+        const q = this.qDrag;
+        if (q) {
+          this.qDrag = null;
+          if (this.qRaf) { cancelAnimationFrame(this.qRaf); this.qRaf = null; }
+          const qy = q.last || 0;
+          if (q.moved > 6) {
+            this.qMoved = true; setTimeout(() => { this.qMoved = false; }, 80);
+            const open = q.mode === 'open' ? qy < -60 : qy <= 60;
+            if (!open) { clearInterval(this.rt); this.rt = null; }
+            this.setState({ qd: null, qs: open, rec: open ? this.state.rec : null });
+          } else this.setState({ qd: null });
+          return;
+        }
+        const d = this.dockDrag;
+        if (!d) return;
+        this.dockDrag = null;
+        const cur = this.state.dock;
+        const far = cur && Math.hypot(cur.dx, cur.dy) >= R;
+        if (d.moved > 6) { this.dockMoved = true; setTimeout(() => { this.dockMoved = false; }, 80); }
+        this.setState({ dock: null, launched: far ? d.key : this.state.launched });
+      },
+      launched: !!st.launched,
+      isPhone: st.launched === 'phone',
+      isCam: st.launched === 'cam',
+      recents: [
+        { m: 'D', name: 'Dana', sub: 'Mobile · 11:20' },
+        { m: 'M', name: 'Mom', sub: 'Missed · 09:05' },
+        { m: 'Y', name: 'Yoni', sub: 'Outgoing · Yesterday' },
+        { m: 'O', name: 'Ori', sub: 'Mobile · Tuesday' }
+      ],
+      closeLaunch: () => this.setState({ launched: null }),
+      ...sheetVals,
+      ...phoneVals
+
+    };
+  }
+}
+</script>
+</body>
+</html>
